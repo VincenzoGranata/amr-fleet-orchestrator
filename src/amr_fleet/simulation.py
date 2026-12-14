@@ -19,8 +19,14 @@ class SimulationLoop:
     stations are injected with probability ``mission_rate`` per tick.
     """
 
-    def __init__(self, fleet: FleetManager, interval: float = 0.5, auto_missions: bool = False,
-                 mission_rate: float = 0.15, seed: int | None = None) -> None:
+    def __init__(
+        self,
+        fleet: FleetManager,
+        interval: float = 0.5,
+        auto_missions: bool = False,
+        mission_rate: float = 0.15,
+        seed: int | None = None,
+    ) -> None:
         self.fleet = fleet
         self.interval = interval
         self.auto_missions = auto_missions

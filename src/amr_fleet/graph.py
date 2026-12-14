@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import heapq
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class NodeKind(str, Enum):
+class NodeKind(StrEnum):
     WAYPOINT = "waypoint"
     STATION = "station"
     CHARGER = "charger"
@@ -33,7 +33,9 @@ class WarehouseMap:
         self._nodes: dict[str, Node] = {}
         self._adj: dict[str, dict[str, float]] = {}
 
-    def add_node(self, node_id: str, x: float, y: float, kind: NodeKind = NodeKind.WAYPOINT) -> Node:
+    def add_node(
+        self, node_id: str, x: float, y: float, kind: NodeKind = NodeKind.WAYPOINT
+    ) -> Node:
         node = Node(node_id, x, y, kind)
         self._nodes[node_id] = node
         self._adj.setdefault(node_id, {})

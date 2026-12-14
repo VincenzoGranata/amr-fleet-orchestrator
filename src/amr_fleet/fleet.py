@@ -41,8 +41,13 @@ class FleetManager:
         self.lock = threading.RLock()
 
     # ------------------------------------------------------------------ setup
-    def add_robot(self, robot_id: str, position: str, battery: float = 100.0,
-                  driver: RobotDriver | None = None) -> Robot:
+    def add_robot(
+        self,
+        robot_id: str,
+        position: str,
+        battery: float = 100.0,
+        driver: RobotDriver | None = None,
+    ) -> Robot:
         if position not in self.map:
             raise KeyError(f"unknown node {position}")
         with self.lock:
@@ -63,8 +68,9 @@ class FleetManager:
         self.bus.publish("scheduler.strategy_changed", strategy=strategy.name)
 
     # --------------------------------------------------------------- missions
-    def create_mission(self, pickup: str, dropoff: str, priority: int = 1,
-                       deadline: float | None = None) -> Mission:
+    def create_mission(
+        self, pickup: str, dropoff: str, priority: int = 1, deadline: float | None = None
+    ) -> Mission:
         for node in (pickup, dropoff):
             if node not in self.map:
                 raise KeyError(f"unknown node {node}")
@@ -73,8 +79,9 @@ class FleetManager:
         with self.lock:
             mission = Mission(pickup, dropoff, priority, deadline, created_at=self.clock())
             self.missions[mission.id] = mission
-        self.bus.publish("mission.created", mission=mission.id, pickup=pickup, dropoff=dropoff,
-                         priority=priority)
+        self.bus.publish(
+            "mission.created", mission=mission.id, pickup=pickup, dropoff=dropoff, priority=priority
+        )
         return mission
 
     def cancel_mission(self, mission_id: str) -> Mission:
@@ -115,13 +122,18 @@ class FleetManager:
         previous = robot.state
         robot.transition(state)
         if previous != state:
-            self.bus.publish("robot.state_changed", robot=robot.id, previous=previous.value,
-                             state=state.value)
+            self.bus.publish(
+                "robot.state_changed", robot=robot.id, previous=previous.value, state=state.value
+            )
 
     def _set_mission(self, mission: Mission, status: MissionStatus) -> None:
         mission.transition(status)
-        self.bus.publish("mission.status_changed", mission=mission.id, status=status.value,
-                         robot=mission.robot_id)
+        self.bus.publish(
+            "mission.status_changed",
+            mission=mission.id,
+            status=status.value,
+            robot=mission.robot_id,
+        )
 
     def _advance(self, robot: Robot) -> None:
         driver = self.driver_for(robot)
@@ -184,8 +196,12 @@ class FleetManager:
             path, _ = self.map.shortest_path(robot.position, nearest[0])
             self.driver_for(robot).send_path(robot, path)
             self._set_state(robot, RobotState.DOCKING)
-            self.bus.publish("robot.charging_requested", robot=robot.id, charger=nearest[0],
-                             battery=round(robot.battery, 1))
+            self.bus.publish(
+                "robot.charging_requested",
+                robot=robot.id,
+                charger=nearest[0],
+                battery=round(robot.battery, 1),
+            )
             if len(path) <= 1:  # already at the charger
                 self._set_state(robot, RobotState.CHARGING)
 
@@ -227,14 +243,18 @@ class FleetManager:
             "missions_completed": len(completed),
             "missions_pending": sum(m.status == MissionStatus.PENDING for m in missions),
             "missions_active": sum(
-                m.status in {MissionStatus.ASSIGNED, MissionStatus.TO_PICKUP,
-                             MissionStatus.TO_DROPOFF} for m in missions),
+                m.status
+                in {MissionStatus.ASSIGNED, MissionStatus.TO_PICKUP, MissionStatus.TO_DROPOFF}
+                for m in missions
+            ),
             "missions_failed": sum(m.status == MissionStatus.FAILED for m in missions),
             "missions_late": len(late),
             "throughput_per_hour": round(len(completed) / elapsed * 3600, 2),
             "avg_mission_time_s": round(sum(durations) / len(durations), 2) if durations else None,
             "fleet_utilization": round(busy / total, 3) if total else 0.0,
-            "avg_battery": round(sum(r.battery for r in robots) / len(robots), 1) if robots else None,
+            "avg_battery": (
+                round(sum(r.battery for r in robots) / len(robots), 1) if robots else None
+            ),
             "ticks": self.tick_count,
             "strategy": self.strategy.name,
         }

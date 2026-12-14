@@ -16,8 +16,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--port", type=int, default=5000)
     parser.add_argument("--strategy", choices=sorted(STRATEGIES), default="nearest")
     parser.add_argument("--tick", type=float, default=0.5, help="simulation tick in seconds")
-    parser.add_argument("--no-auto-missions", action="store_true",
-                        help="do not generate random missions")
+    parser.add_argument(
+        "--no-auto-missions", action="store_true", help="do not generate random missions"
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")

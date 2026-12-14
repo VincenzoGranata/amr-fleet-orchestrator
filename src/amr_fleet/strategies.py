@@ -114,8 +114,7 @@ class PriorityDeadlineStrategy(AssignmentStrategy):
 
 
 STRATEGIES: dict[str, type[AssignmentStrategy]] = {
-    cls.name: cls
-    for cls in (NearestIdleStrategy, BatteryAwareStrategy, PriorityDeadlineStrategy)
+    cls.name: cls for cls in (NearestIdleStrategy, BatteryAwareStrategy, PriorityDeadlineStrategy)
 }
 
 

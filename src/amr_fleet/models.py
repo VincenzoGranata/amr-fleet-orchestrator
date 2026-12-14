@@ -5,10 +5,10 @@ from __future__ import annotations
 import itertools
 import time
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 
 
-class RobotState(str, Enum):
+class RobotState(StrEnum):
     IDLE = "IDLE"
     ASSIGNED = "ASSIGNED"
     MOVING = "MOVING"
@@ -33,7 +33,7 @@ class InvalidTransition(Exception):
     """Raised when a robot or mission is asked to perform an illegal transition."""
 
 
-class MissionStatus(str, Enum):
+class MissionStatus(StrEnum):
     PENDING = "PENDING"
     ASSIGNED = "ASSIGNED"
     TO_PICKUP = "TO_PICKUP"

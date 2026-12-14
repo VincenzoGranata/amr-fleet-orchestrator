@@ -1,8 +1,8 @@
 import pytest
+from conftest import run_until
 
 from amr_fleet.events import EventLog
 from amr_fleet.models import InvalidTransition, MissionStatus, RobotState
-from conftest import run_until
 
 
 def test_mission_runs_to_completion(fleet, clock):

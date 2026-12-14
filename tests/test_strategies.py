@@ -1,3 +1,5 @@
+import pytest
+
 from amr_fleet.models import Mission, Robot
 from amr_fleet.strategies import (
     BatteryAwareStrategy,
@@ -6,7 +8,6 @@ from amr_fleet.strategies import (
     PriorityDeadlineStrategy,
     get_strategy,
 )
-import pytest
 
 
 def ids(assignments):

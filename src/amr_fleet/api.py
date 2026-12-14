@@ -35,8 +35,11 @@ def build_demo_fleet(strategy: str = "nearest") -> FleetManager:
     return fleet
 
 
-def create_app(fleet: FleetManager | None = None, simulation: SimulationLoop | None = None,
-               autostart: bool = False) -> Flask:
+def create_app(
+    fleet: FleetManager | None = None,
+    simulation: SimulationLoop | None = None,
+    autostart: bool = False,
+) -> Flask:
     app = Flask(__name__, static_folder=str(STATIC_DIR), static_url_path="/static")
     fleet = fleet or build_demo_fleet()
     sim = simulation or SimulationLoop(fleet, auto_missions=True)

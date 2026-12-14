@@ -5,8 +5,13 @@ from amr_fleet.models import InvalidTransition, Mission, MissionStatus, Robot, R
 
 def test_robot_happy_path_transitions():
     r = Robot("R1", "A")
-    for s in (RobotState.ASSIGNED, RobotState.MOVING, RobotState.DOCKING,
-              RobotState.CHARGING, RobotState.IDLE):
+    for s in (
+        RobotState.ASSIGNED,
+        RobotState.MOVING,
+        RobotState.DOCKING,
+        RobotState.CHARGING,
+        RobotState.IDLE,
+    ):
         r.transition(s)
     assert r.state == RobotState.IDLE
 
@@ -30,8 +35,12 @@ def test_error_reachable_from_any_state_and_resets_to_idle():
 def test_mission_lifecycle_and_terminal_states():
     m = Mission("A", "B")
     assert m.id.startswith("M")
-    for s in (MissionStatus.ASSIGNED, MissionStatus.TO_PICKUP,
-              MissionStatus.TO_DROPOFF, MissionStatus.COMPLETED):
+    for s in (
+        MissionStatus.ASSIGNED,
+        MissionStatus.TO_PICKUP,
+        MissionStatus.TO_DROPOFF,
+        MissionStatus.COMPLETED,
+    ):
         m.transition(s)
     assert m.status.is_terminal
     with pytest.raises(InvalidTransition):

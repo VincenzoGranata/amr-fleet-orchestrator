@@ -134,8 +134,9 @@ class RestRobotDriver(RobotDriver):
     retries and timeouts belong here so the scheduler stays platform agnostic.
     """
 
-    def __init__(self, base_url: str, node_mapping: dict[str, str] | None = None,
-                 token: str | None = None) -> None:
+    def __init__(
+        self, base_url: str, node_mapping: dict[str, str] | None = None, token: str | None = None
+    ) -> None:
         self.base_url = base_url.rstrip("/")
         self.node_mapping = node_mapping or {}
         self.token = token
