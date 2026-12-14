@@ -14,8 +14,6 @@ automatically and exposes everything through a REST API and a live web dashboard
 The project ships with a kinematic simulator so it runs out of the box, while
 the driver layer is designed to plug in real robots through their vendor API.
 
-![dashboard](docs/dashboard.png)
-
 ## Features
 
 - **Warehouse topology** as a weighted graph of waypoints, stations and chargers,
