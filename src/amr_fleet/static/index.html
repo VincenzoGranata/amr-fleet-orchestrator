@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AMR Fleet Orchestrator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>AMR Fleet Orchestrator</h1>
+    <div class="controls">
+      <label>Strategy
+        <select id="strategy"></select>
+      </label>
+      <button id="sim-toggle">Pause</button>
+      <span id="sim-status" class="pill">-</span>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <main>
+    <section class="card map-card">
+      <h2>Warehouse map</h2>
+      <svg id="map" viewBox="0 0 780 420" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="legend">
+        <span><i class="dot station"></i>Station</span>
+        <span><i class="dot charger"></i>Charger</span>
+        <span><i class="dot waypoint"></i>Waypoint</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Robots</h2>
+      <table id="robots">
+        <thead><tr><th>ID</th><th>State</th><th>Battery</th><th>Position</th><th>Mission</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>New mission</h2>
+      <form id="mission-form">
+        <select name="pickup" required></select>
+        <span>&rarr;</span>
+        <select name="dropoff" required></select>
+        <input name="priority" type="number" min="1" max="5" value="1" title="Priority">
+        <button type="submit">Dispatch</button>
+      </form>
+      <p id="form-msg" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Mission queue</h2>
+      <table id="missions">
+        <thead><tr><th>ID</th><th>Route</th><th>Prio</th><th>Status</th><th>Robot</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Event log</h2>
+      <ul id="events"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

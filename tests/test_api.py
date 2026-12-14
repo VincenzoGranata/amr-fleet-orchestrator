@@ -85,3 +85,9 @@ def test_simulation_start_stop(client):
 
 def test_reset_robot_conflict(client):
     assert client.post("/api/robots/R1/reset").status_code == 200  # IDLE -> IDLE is a no-op
+
+
+def test_dashboard_is_served(client):
+    res = client.get("/")
+    assert res.status_code == 200 and b"AMR Fleet Orchestrator" in res.data
+    assert client.get("/static/app.js").status_code == 200
